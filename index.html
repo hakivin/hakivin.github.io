@@ -1,213 +1,655 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>Hakikid Amana</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haki — Software Engineer</title>
+<meta name="description" content="Haki is a Software Engineer at Grab, building mobile products and exploring AI.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Haki — Software Engineer">
+<meta property="og:description" content="Software Engineer at Grab. Mobile, Flutter, and AI.">
+<meta property="og:url" content="https://hakivin.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='black'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='38' fill='white'>h.</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --bg-2: #0b0b0d;
+    --card: #111113;
+    --card-hi: #18181b;
+    --line: rgba(255,255,255,.08);
+    --text: #f5f5f7;
+    --muted: #86868b;
+    --dim: #48484d;
+    --green: #00c95a;
+    --mint: #5ef2b0;
+    --blue: #2997ff;
+    --violet: #a970ff;
+    --radius: 28px;
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--text); font-family: var(--sans);
+    font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--green); color: #000; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+    z-index: 50; display: flex; align-items: center; gap: 4px;
+    padding: 6px; border-radius: 999px;
+    background: rgba(22,22,24,.62); border: 1px solid var(--line);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    transition: transform .5s var(--ease), opacity .5s var(--ease);
+  }
+  .nav.hide { transform: translate(-50%, -140%); opacity: 0; }
+  .nav a {
+    font-size: 13px; font-weight: 500; color: #d2d2d7; padding: 8px 14px; border-radius: 999px;
+    transition: background .25s, color .25s;
+  }
+  .nav a:hover, .nav a.on { background: rgba(255,255,255,.1); color: #fff; }
+  .nav .mark { font-weight: 700; color: #fff; letter-spacing: -.02em; padding-inline: 14px 10px; }
+  .nav .mark span { color: var(--green); }
 
-							<!-- Logo -->
-								<a href="index.html" class="logo">
-									<span class="symbol"><img src="images/logo.svg" alt="" /></span><span class="title">Home</span>
-								</a>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100svh; display: grid; place-items: center;
+    text-align: center; overflow: hidden; isolation: isolate;
+  }
+  .aurora { position: absolute; inset: -20%; z-index: -2; filter: blur(80px) saturate(140%); opacity: .55; }
+  .aurora i {
+    position: absolute; width: 48vmax; height: 48vmax; border-radius: 50%;
+    mix-blend-mode: screen; animation: drift 22s var(--ease) infinite alternate;
+  }
+  .aurora i:nth-child(1) { background: radial-gradient(circle, var(--green), transparent 62%); left: 8%; top: 18%; }
+  .aurora i:nth-child(2) { background: radial-gradient(circle, var(--blue), transparent 62%); right: 6%; top: 4%; animation-delay: -7s; animation-duration: 26s; }
+  .aurora i:nth-child(3) { background: radial-gradient(circle, var(--violet), transparent 62%); left: 34%; bottom: -8%; animation-delay: -14s; animation-duration: 30s; }
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(6vmax,-4vmax) scale(1.15); }
+    100% { transform: translate(-5vmax,5vmax) scale(.92); }
+  }
+  .grain {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+    background:
+      radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,.65) 70%, #000 100%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px);
+  }
+  .spot {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(255,255,255,.07), transparent 40%);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; color: #d2d2d7;
+    padding: 7px 14px 7px 8px; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(0,201,90,.6); animation: pulse 2.2s infinite; margin-left: 4px; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(0,201,90,0); } 100% { box-shadow: 0 0 0 0 rgba(0,201,90,0); } }
+  .hero h1 {
+    font-size: clamp(96px, 22vw, 300px); font-weight: 800; letter-spacing: -.065em; line-height: .86;
+    margin: 28px 0 20px;
+    background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,.38));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero h1 .period { background: linear-gradient(135deg, var(--mint), var(--green)); -webkit-background-clip: text; background-clip: text; }
+  .hero p.lede { font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--muted); max-width: 720px; margin-inline: auto; }
+  .hero p.lede b { color: var(--text); font-weight: 600; }
+  .hero p.lede { line-height: 1.3; }
+  .rotator { display: inline-grid; vertical-align: top; height: 1.3em; overflow: hidden; text-align: left; }
+  .rotator span { grid-area: 1/1; color: var(--text); transform: translateY(110%); opacity: 0; transition: transform .7s var(--ease), opacity .7s var(--ease); white-space: nowrap; }
+  .rotator span.in { transform: none; opacity: 1; }
+  .rotator span.out { transform: translateY(-110%); opacity: 0; }
+  .cta { display: flex; gap: 14px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500;
+    padding: 13px 24px; border-radius: 999px; transition: transform .3s var(--ease), background .3s, box-shadow .3s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--text); color: #000; }
+  .btn.primary:hover { box-shadow: 0 10px 40px rgba(255,255,255,.18); transform: translateY(-1px); }
+  .btn.ghost { color: var(--blue); }
+  .btn.ghost:hover { text-decoration: underline; }
+  .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); width: 24px; height: 38px; border: 1.5px solid var(--dim); border-radius: 12px; }
+  .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--muted); animation: cue 1.8s var(--ease) infinite; }
+  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+  /* ---------- Statement (scroll-scrubbed words) ---------- */
+  .statement { padding: 22vh 0 18vh; }
+  .statement p {
+    font-size: clamp(34px, 5.6vw, 72px); font-weight: 700; letter-spacing: -.035em; line-height: 1.08;
+    max-width: 1000px;
+  }
+  .statement .w { color: #2a2a2e; transition: color .35s linear; }
+  .statement .w.lit { color: var(--text); }
+  .statement .w.accent.lit { background: linear-gradient(90deg, var(--mint), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-						</div>
-					</header>
+  /* ---------- Section head ---------- */
+  section { position: relative; }
+  .kicker { font-family: var(--mono); font-size: 13px; color: var(--green); letter-spacing: .04em; text-transform: uppercase; }
+  .h2 { font-size: clamp(44px, 7vw, 88px); font-weight: 800; letter-spacing: -.045em; line-height: 1; margin: 14px 0 22px; }
+  .sub { font-size: clamp(19px, 2vw, 24px); color: var(--muted); font-weight: 500; letter-spacing: -.015em; max-width: 640px; }
 
-				<!-- Menu -->
-					<nav id="menu">
-						<h2>Menu</h2>
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="elements.html">About Me</a></li>
-						</ul>
-					</nav>
+  /* ---------- Bento ---------- */
+  .bento-sec { padding: 12vh 0; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 18px; margin-top: 60px; }
+  .bento .tile { min-height: 220px; }
+  .bento .t-stack { min-height: 0; }
+  .bento .t-grab { min-height: 460px; }
+  .tile {
+    position: relative; overflow: hidden; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--line); padding: 32px;
+    transform-style: preserve-3d; transition: transform .5s var(--ease), border-color .4s;
+    will-change: transform;
+  }
+  .tile::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(400px circle at var(--tx, 50%) var(--ty, 50%), rgba(255,255,255,.08), transparent 45%);
+  }
+  .tile:hover { border-color: rgba(255,255,255,.16); }
+  .tile:hover::before { opacity: 1; }
+  .tile h3 { font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  .tile p { color: var(--muted); margin-top: 10px; font-size: 16px; }
+  .tile .tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .t-grab { grid-column: span 4; grid-row: span 2; background: linear-gradient(160deg, #04291a 0%, #021a10 45%, #0a0a0b 100%); display: flex; flex-direction: column; justify-content: space-between; }
+  .t-grab .big { font-size: clamp(56px, 8vw, 112px); font-weight: 800; letter-spacing: -.055em; line-height: .9; background: linear-gradient(180deg, #fff, #7dffc1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .t-grab .orbit { position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 1px dashed rgba(94,242,176,.25); animation: spin 60s linear infinite; }
+  .t-grab .orbit::before, .t-grab .orbit::after { content: ""; position: absolute; border-radius: 50%; }
+  .t-grab .orbit::before { inset: 70px; border: 1px solid rgba(94,242,176,.15); }
+  .t-grab .orbit::after { width: 14px; height: 14px; background: var(--green); top: 50%; left: -7px; box-shadow: 0 0 24px var(--green); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .t-ai { grid-column: span 2; grid-row: span 2; background: radial-gradient(120% 90% at 100% 0%, #24124a 0%, #0f0b1d 50%, var(--card) 100%); }
+  .t-ai .neural { position: absolute; inset: auto 0 0 0; height: 60%; }
+  .t-ai h3 span { background: linear-gradient(90deg, #c4a3ff, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .t-mobile { grid-column: span 2; }
+  .t-arch { grid-column: span 2; }
+  .t-play { grid-column: span 2; }
+  .phone {
+    position: absolute; right: 24px; bottom: -70px; width: 96px; height: 190px; border-radius: 22px;
+    border: 2px solid #3a3a3e; background: linear-gradient(180deg, #161618, #0c0c0e);
+    transition: transform .6s var(--ease);
+  }
+  .phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 30px; height: 8px; margin-left: -15px; border-radius: 5px; background: #000; }
+  .phone::after { content: ""; position: absolute; inset: 26px 10px auto; height: 54px; border-radius: 10px; background: linear-gradient(135deg, var(--green), var(--blue)); opacity: .85; }
+  .t-mobile:hover .phone { transform: translateY(-24px) rotate(-6deg); }
+  .layers { position: absolute; right: 28px; bottom: 26px; display: grid; gap: 6px; }
+  .layers b { display: block; height: 10px; border-radius: 5px; background: #2a2a2e; transition: width .6s var(--ease), background .6s; }
+  .layers b:nth-child(1) { width: 90px; } .layers b:nth-child(2) { width: 70px; } .layers b:nth-child(3) { width: 50px; }
+  .t-arch:hover .layers b:nth-child(1) { background: var(--blue); }
+  .t-arch:hover .layers b:nth-child(2) { background: var(--green); width: 90px; }
+  .t-arch:hover .layers b:nth-child(3) { background: var(--violet); width: 90px; }
+  .pixel { position: absolute; right: 26px; bottom: 24px; display: grid; grid-template-columns: repeat(4, 14px); gap: 4px; }
+  .pixel i { width: 14px; height: 14px; border-radius: 3px; background: #2a2a2e; transition: background .3s; }
+  .t-play:hover .pixel i:nth-child(3n+1) { background: var(--green); }
+  .t-play:hover .pixel i:nth-child(4n+2) { background: var(--mint); transition-delay: .08s; }
+  .t-play:hover .pixel i:nth-child(5n) { background: #3b7a57; transition-delay: .16s; }
+  .t-stack { grid-column: span 6; min-height: 0; padding: 26px 0; }
+  .marquee { display: flex; gap: 12px; width: max-content; animation: slide 40s linear infinite; }
+  .t-stack:hover .marquee { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .chip { font-family: var(--mono); font-size: 14px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-hi); color: #d2d2d7; white-space: nowrap; }
+  .t-stack { -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<header>
-								<h1>Hi, My name is Haki</h1>
-								<p>I'm studying Computer Science at Universitas Sebelas Maret. I love math since elementary school and also competing in many math competitions. After I joined university, I started to like programming. And since then I always learning something new and challenging.</p>
-							</header>
-							<section class="tiles">
-								<article class="style1">
-									<span class="image">
-										<img src="images/pic01.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Magna</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style2">
-									<span class="image">
-										<img src="images/pic02.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Lorem</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style3">
-									<span class="image">
-										<img src="images/pic03.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Feugiat</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style4">
-									<span class="image">
-										<img src="images/pic04.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Tempus</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style5">
-									<span class="image">
-										<img src="images/pic05.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Aliquam</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style6">
-									<span class="image">
-										<img src="images/pic06.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Veroeros</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style2">
-									<span class="image">
-										<img src="images/pic07.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Ipsum</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style3">
-									<span class="image">
-										<img src="images/pic08.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Dolor</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style1">
-									<span class="image">
-										<img src="images/pic09.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Nullam</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style5">
-									<span class="image">
-										<img src="images/pic10.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Ultricies</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style6">
-									<span class="image">
-										<img src="images/pic11.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Dictum</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style4">
-									<span class="image">
-										<img src="images/pic12.jpg" alt="" />
-									</span>
-									<a href="generic.html">
-										<h2>Pretium</h2>
-										<div class="content">
-											<p>Sed nisl arcu euismod sit amet nisi lorem etiam dolor veroeros et feugiat.</p>
-										</div>
-									</a>
-								</article>
-							</section>
-						</div>
-					</div>
+  /* ---------- Experience ---------- */
+  .exp-sec { padding: 14vh 0; background: linear-gradient(180deg, var(--bg), var(--bg-2) 30%, var(--bg-2) 70%, var(--bg)); }
+  .timeline { margin-top: 70px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 180px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+  .timeline .progress { position: absolute; left: 180px; top: 8px; width: 1px; height: 0; background: linear-gradient(180deg, var(--mint), var(--green)); box-shadow: 0 0 12px var(--green); }
+  .job { display: grid; grid-template-columns: 180px 1fr; gap: 0 48px; padding: 0 0 64px; position: relative; }
+  .job:last-child { padding-bottom: 0; }
+  .job .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 6px; text-align: right; padding-right: 32px; }
+  .job .node { position: absolute; left: 175px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg-2); border: 2px solid var(--dim); transition: border-color .5s, background .5s, box-shadow .5s; }
+  .job.seen .node { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 6px rgba(0,201,90,.12); }
+  .job .role { font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+  .job .co { font-size: 19px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+  .job .co b { color: var(--text); font-weight: 600; }
+  .job .now { display: inline-block; margin-left: 10px; font-family: var(--mono); font-size: 11px; color: #000; background: var(--green); padding: 3px 9px; border-radius: 999px; vertical-align: 3px; }
+  .job ul { list-style: none; margin-top: 16px; display: grid; gap: 8px; max-width: 640px; }
+  .job li { color: #a1a1a6; padding-left: 20px; position: relative; }
+  .job li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--dim); }
 
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<section>
-								<h2>Contact</h2>
-								<ul class="icons">
-									<li><a href="https://www.linkedin.com/in/hakivin/" class="icon brands style2 fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/hakivin" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<li><a href=mailto:hakikidhakikid@gmail.com class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; 2020. All rights reserved</li>
-							</ul>
-						</div>
-					</footer>
+  /* ---------- Work ---------- */
+  .work-sec { padding: 14vh 0; }
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(400px, 82vw); gap: 18px; margin-top: 60px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(24px, calc((100vw - 1120px) / 2)) 30px; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .proj {
+    scroll-snap-align: start; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
+    min-height: 440px; padding: 30px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+    transition: transform .5s var(--ease), border-color .4s;
+  }
+  .proj:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.18); }
+  .proj .art { flex: 1; margin: -30px -30px 26px; position: relative; overflow: hidden; }
+  .proj .lang { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .proj h3 { font-size: 26px; font-weight: 700; letter-spacing: -.03em; margin: 6px 0 8px; }
+  .proj p { color: var(--muted); font-size: 15px; }
+  .proj .go { position: absolute; right: 26px; bottom: 28px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; transition: background .3s, transform .4s var(--ease); }
+  .proj:hover .go { background: var(--text); color: #000; transform: rotate(-45deg); }
+  .art-cnn { background: radial-gradient(circle at 30% 40%, #0f3d2a, #081510 70%); }
+  .art-cnn .hands { position: absolute; inset: 0; display: grid; place-items: center; font-size: 72px; gap: 0; grid-auto-flow: column; padding: 0 30px; }
+  .art-cnn .hands span { transition: transform .5s var(--ease); filter: grayscale(.2); }
+  .proj:hover .art-cnn .hands span:nth-child(1) { transform: translateY(-10px) rotate(-10deg); }
+  .proj:hover .art-cnn .hands span:nth-child(2) { transform: translateY(-16px); transition-delay: .06s; }
+  .proj:hover .art-cnn .hands span:nth-child(3) { transform: translateY(-10px) rotate(10deg); transition-delay: .12s; }
+  .art-ssr { background: linear-gradient(135deg, #0a2140, #071226); }
+  .art-ssr .win { position: absolute; left: 30px; right: 30px; top: 34px; bottom: 0; border-radius: 12px 12px 0 0; background: #0d1a30; border: 1px solid rgba(41,151,255,.25); border-bottom: 0; padding: 30px 18px; }
+  .art-ssr .win::before { content: "● ● ●"; position: absolute; top: 8px; left: 12px; font-size: 8px; letter-spacing: 3px; color: #2b4a75; }
+  .art-ssr .win i { display: block; height: 8px; border-radius: 4px; background: #1d3a63; margin-bottom: 10px; }
+  .art-ssr .win i:nth-child(1) { width: 60%; background: var(--blue); }
+  .art-ssr .win i:nth-child(2) { width: 85%; } .art-ssr .win i:nth-child(3) { width: 70%; } .art-ssr .win i:nth-child(4) { width: 40%; }
+  .art-mod { background: linear-gradient(135deg, #1e1a2e, #0d0b14); }
+  .art-mod .grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 34px 30px; }
+  .art-mod .grid i { border-radius: 14px; background: #24203a; border: 1px solid rgba(169,112,255,.18); transition: transform .5s var(--ease), background .5s; }
+  .proj:hover .art-mod .grid i:nth-child(odd) { transform: translateY(-6px); background: #3a2c63; }
+  .art-mc { background: linear-gradient(180deg, #1b3a1f, #0e1a10); }
+  .art-mc .blocks { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: grid; grid-template-columns: repeat(5, 40px); }
+  .art-mc .blocks i { width: 40px; height: 40px; background: #3e7a3a; border: 1px solid #2c5a29; }
+  .art-mc .blocks i.d { background: #6b4a2b; border-color: #4f361f; }
+  .art-mc .blocks i.e { background: transparent; border-color: transparent; }
+  .art-space { background: radial-gradient(circle at 70% 30%, #1a1440, #05050c 70%); }
+  .art-space .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .7; }
+  .art-space .ship { position: absolute; left: 50%; bottom: 30%; width: 0; height: 0; margin-left: -16px; border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 34px solid var(--mint); filter: drop-shadow(0 0 14px var(--mint)); transition: transform .8s var(--ease); }
+  .proj:hover .art-space .ship { transform: translate(40px, -40px) rotate(20deg); }
+  .rail-hint { display: flex; gap: 10px; justify-content: flex-end; margin-top: -10px; }
+  .rail-hint button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--card-hi); color: var(--text); font-size: 18px; cursor: pointer; transition: background .3s; }
+  .rail-hint button:hover { background: #2a2a2e; }
 
-			</div>
+  /* ---------- Contact ---------- */
+  .contact { padding: 22vh 0 16vh; text-align: center; position: relative; overflow: hidden; }
+  .contact::before { content: ""; position: absolute; left: 50%; top: 60%; width: 900px; height: 500px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(0,201,90,.18), transparent); z-index: -1; }
+  .contact .h2 { font-size: clamp(52px, 10vw, 140px); }
+  .contact .h2 span { background: linear-gradient(90deg, var(--mint), var(--green) 40%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .links { display: flex; justify-content: center; gap: 14px; margin-top: 44px; flex-wrap: wrap; }
+  .links a { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: var(--card-hi); border: 1px solid var(--line); font-weight: 500; transition: background .3s, transform .3s var(--ease); }
+  .links a:hover { background: #232326; transform: translateY(-2px); }
+  .links svg { width: 18px; height: 18px; fill: currentColor; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+  /* ---------- Reveal ---------- */
+  .rv { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .rv.in { opacity: 1; transform: none; }
+  .rv.d1 { transition-delay: .08s; } .rv.d2 { transition-delay: .16s; } .rv.d3 { transition-delay: .24s; }
 
-	</body>
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .t-grab, .t-stack { grid-column: span 2; }
+    .t-ai { grid-column: span 2; grid-row: span 1; min-height: 320px; }
+    .t-mobile, .t-arch { grid-column: span 1; }
+    .t-play { grid-column: span 2; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .nav a:not(.mark):not(.keep) { display: none; }
+    .bento { grid-template-columns: 1fr; }
+    .t-grab, .t-ai, .t-mobile, .t-arch, .t-play, .t-stack { grid-column: span 1; }
+    .bento .t-grab { grid-row: span 1; min-height: 360px; }
+    .timeline::before, .timeline .progress { left: 5px; }
+    .job { grid-template-columns: 1fr; padding-left: 32px; }
+    .job .node { left: 0; }
+    .job .when { text-align: left; padding: 0 0 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
+    .statement .w { color: var(--text); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <a class="mark" href="#top">haki<span>.</span></a>
+  <a href="#about">About</a>
+  <a href="#experience" class="keep">Experience</a>
+  <a href="#work">Work</a>
+  <a href="#contact" class="keep">Contact</a>
+</nav>
+
+<main id="top">
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="spot" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow rv"><span class="dot"></span>Now at Grab · Software Engineer</span>
+      <h1 class="rv d1">Haki<span class="period">.</span></h1>
+      <p class="lede rv d2">
+        I build <span class="rotator" id="rotator"><span class="in">mobile apps</span><span>with Flutter</span><span>with Kotlin</span><span>with AI</span></span><br>
+        for millions of people across Southeast Asia.
+      </p>
+      <div class="cta rv d3">
+        <a class="btn primary" href="#experience">See my journey</a>
+        <a class="btn ghost" href="https://github.com/hakivin" target="_blank" rel="noopener">GitHub ›</a>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </header>
+
+  <!-- Statement -->
+  <section class="statement" id="about" aria-label="About">
+    <div class="wrap">
+      <p id="statement">I started with math competitions, fell for programming in university, and never stopped. Today I craft <em class="accent">mobile experiences</em> at scale, sweat the small details, and explore how <em class="accent">AI</em> can make software feel effortless.</p>
+    </div>
+  </section>
+
+  <!-- Bento -->
+  <section class="bento-sec">
+    <div class="wrap">
+      <div class="kicker rv">What I do</div>
+      <h2 class="h2 rv d1">Built with care.<br>Shipped at scale.</h2>
+      <p class="sub rv d2">From pixel-perfect screens to the architecture underneath, here's where I spend my time.</p>
+
+      <div class="bento">
+        <article class="tile t-grab rv">
+          <div class="orbit" aria-hidden="true"></div>
+          <span class="tag">Since October 2026</span>
+          <div>
+            <div class="big">Grab.</div>
+            <p style="max-width:420px">Software Engineer at Southeast Asia's leading superapp, building products used every day.</p>
+          </div>
+        </article>
+
+        <article class="tile t-ai rv d1">
+          <span class="tag">Exploring</span>
+          <h3 style="margin-top:12px"><span>AI</span>-powered<br>engineering</h3>
+          <p>Building with LLMs and bringing AI into how I design, write and ship code.</p>
+          <canvas class="neural" id="neural" aria-hidden="true"></canvas>
+        </article>
+
+        <article class="tile t-mobile rv">
+          <span class="tag">Craft</span>
+          <h3 style="margin-top:12px">Mobile first</h3>
+          <p style="max-width:62%">Flutter and Kotlin apps that feel fast and native.</p>
+          <div class="phone" aria-hidden="true"></div>
+        </article>
+
+        <article class="tile t-arch rv d1">
+          <span class="tag">Foundation</span>
+          <h3 style="margin-top:12px">Clean architecture</h3>
+          <p style="max-width:62%">Modular, testable codebases that scale with teams.</p>
+          <div class="layers" aria-hidden="true"><b></b><b></b><b></b></div>
+        </article>
+
+        <article class="tile t-play rv d2">
+          <span class="tag">Side quests</span>
+          <h3 style="margin-top:12px">Games &amp; ML</h3>
+          <p style="max-width:62%">Minecraft mods, Processing games, and CNNs for fun.</p>
+          <div class="pixel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <div class="tile t-stack rv" aria-label="Tech stack">
+          <div class="marquee" id="marquee"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="exp-sec" id="experience">
+    <div class="wrap">
+      <div class="kicker rv">Experience</div>
+      <h2 class="h2 rv d1">The journey so far.</h2>
+      <div class="timeline" id="timeline"><div class="progress" id="progress"></div></div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="work-sec" id="work">
+    <div class="wrap">
+      <div class="kicker rv">Selected work</div>
+      <h2 class="h2 rv d1">Things I've made.</h2>
+      <div class="rail-hint rv"><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button></div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="kicker rv">Contact</div>
+      <h2 class="h2 rv d1">Let's build<br><span>something great.</span></h2>
+      <p class="sub rv d2" style="margin-inline:auto">Find me as <b style="color:var(--text)">@hakivin</b> on every platform.</p>
+      <div class="links rv d3">
+        <a href="https://www.linkedin.com/in/hakivin/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a href="https://github.com/hakivin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Haki. Designed &amp; built with care.</span>
+    <span>Jakarta, Indonesia</span>
+  </div>
+</footer>
+
+<script>
+/* ======================================================
+   Content: edit these arrays to update the site.
+   ====================================================== */
+const EXPERIENCE = [
+  {
+    role: "Software Engineer",
+    company: "Grab",
+    when: "Oct 2026 — Present",
+    current: true,
+    points: [
+      "Building products for Southeast Asia's leading superapp.",
+    ],
+  },
+  {
+    role: "Software Engineer",
+    company: "Bukalapak",
+    when: "Before Oct 2026",
+    points: [
+      "Built and maintained mobile features for one of Indonesia's largest e-commerce platforms.",
+    ],
+  },
+  {
+    role: "B.Sc. Computer Science",
+    company: "Universitas Sebelas Maret",
+    when: "Education",
+    points: [
+      "Studied computer science after years of competing in math competitions.",
+    ],
+  },
+];
+
+const PROJECTS = [
+  { name: "rock-paper-scissor-CNN", lang: "Python · Jupyter", desc: "A CNN model that recognises hand gestures from the rock-paper-scissors dataset.", art: "cnn" },
+  { name: "poc_seo", lang: "Dart · Jaspr", desc: "Proof of concept for a server-side rendered website with Flutter embedding.", art: "ssr" },
+  { name: "flutter-modular-clean-architecture", lang: "Dart · Flutter", desc: "A modular clean-architecture foundation for large Flutter apps.", art: "mod" },
+  { name: "hakis_mob", lang: "Java · Minecraft", desc: "Haki's Mob, a custom Minecraft mod.", art: "mc" },
+  { name: "space-evader", lang: "Processing", desc: "An evade-and-shoot game driven by a non-deterministic finite automaton.", art: "space" },
+];
+
+const STACK = ["Flutter", "Dart", "Kotlin", "Android", "Java", "Clean Architecture", "Python", "LLMs", "Firebase", "Git", "Vue", "PHP"];
+
+/* ====================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+$("#year").textContent = new Date().getFullYear();
+
+// Experience
+const tl = $("#timeline");
+EXPERIENCE.forEach((j) => {
+  const el = document.createElement("div");
+  el.className = "job rv";
+  el.innerHTML = `
+    <div class="when">${esc(j.when)}</div>
+    <span class="node"></span>
+    <div>
+      <div class="role">${esc(j.role)}${j.current ? '<span class="now">NOW</span>' : ""}</div>
+      <div class="co">at <b>${esc(j.company)}</b></div>
+      <ul>${j.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+    </div>`;
+  tl.appendChild(el);
+});
+
+// Projects
+const arts = {
+  cnn: '<div class="art art-cnn"><div class="hands"><span>✊</span><span>✋</span><span>✌️</span></div></div>',
+  ssr: '<div class="art art-ssr"><div class="win"><i></i><i></i><i></i><i></i></div></div>',
+  mod: '<div class="art art-mod"><div class="grid">' + "<i></i>".repeat(8) + "</div></div>",
+  mc: '<div class="art art-mc"><div class="blocks">' +
+      ["e","e","g","e","e","e","g","g","g","e","g","g","d","g","g","d","d","d","d","d"].map((c) => `<i class="${c === "g" ? "" : c}"></i>`).join("") + "</div></div>",
+  space: '<div class="art art-space">' +
+      Array.from({ length: 28 }, () => `<span class="star" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;opacity:${(0.3 + Math.random() * 0.7).toFixed(2)}"></span>`).join("") +
+      '<span class="ship"></span></div>',
+};
+const rail = $("#rail");
+PROJECTS.forEach((p) => {
+  const a = document.createElement("a");
+  a.className = "proj";
+  a.href = `https://github.com/hakivin/${p.name}`;
+  a.target = "_blank"; a.rel = "noopener";
+  a.innerHTML = `${arts[p.art]}<span class="lang">${esc(p.lang)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><span class="go" aria-hidden="true">→</span>`;
+  rail.appendChild(a);
+});
+const step = () => rail.querySelector(".proj").offsetWidth + 18;
+$("#prev").onclick = () => rail.scrollBy({ left: -step(), behavior: "smooth" });
+$("#next").onclick = () => rail.scrollBy({ left: step(), behavior: "smooth" });
+
+// Stack marquee (duplicated for a seamless loop)
+$("#marquee").innerHTML = [...STACK, ...STACK].map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+
+// Reveal on scroll
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); e.target.classList.add("seen"); io.unobserve(e.target); }
+}), { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+// Hero word rotator
+if (!reduce) {
+  const words = [...document.querySelectorAll("#rotator span")];
+  let i = 0;
+  setInterval(() => {
+    const cur = words[i], nxt = words[(i + 1) % words.length];
+    cur.classList.remove("in"); cur.classList.add("out");
+    nxt.classList.remove("out"); nxt.classList.add("in");
+    setTimeout(() => cur.classList.remove("out"), 700);
+    i = (i + 1) % words.length;
+  }, 2400);
+}
+// Keep the rotator wide enough for its longest word
+(() => {
+  const r = $("#rotator"), spans = [...r.children];
+  const fit = () => { r.style.width = Math.max(...spans.map((s) => s.scrollWidth)) + "px"; };
+  document.fonts ? document.fonts.ready.then(fit) : fit();
+  addEventListener("resize", fit);
+})();
+
+// Statement: split into words, light them as you scroll
+const st = $("#statement");
+(() => {
+  const out = [];
+  st.childNodes.forEach((n) => {
+    const accent = n.nodeType === 1;
+    n.textContent.split(/(\s+)/).forEach((t) => {
+      if (!t.trim()) out.push(t);
+      else out.push(`<span class="w${accent ? " accent" : ""}">${esc(t)}</span>`);
+    });
+  });
+  st.innerHTML = out.join("");
+})();
+const wordEls = [...st.querySelectorAll(".w")];
+
+// Scroll-driven effects
+const nav = $("#nav"), prog = $("#progress");
+let lastY = scrollY, ticking = false;
+function onScroll() {
+  const y = scrollY, vh = innerHeight;
+  nav.classList.toggle("hide", y > lastY && y > vh * 0.6);
+  lastY = y;
+
+  const r = st.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+  const n = Math.round(p * wordEls.length);
+  wordEls.forEach((w, k) => w.classList.toggle("lit", k < n));
+
+  const t = tl.getBoundingClientRect();
+  const tp = Math.min(1, Math.max(0, (vh * 0.6 - t.top) / t.height));
+  prog.style.height = (tp * (t.height - 16)) + "px";
+
+  ticking = false;
+}
+addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+onScroll();
+
+// Hero spotlight follows the pointer
+const hero = $("#hero");
+hero.addEventListener("pointermove", (e) => {
+  const b = hero.getBoundingClientRect();
+  hero.style.setProperty("--mx", (e.clientX - b.left) + "px");
+  hero.style.setProperty("--my", (e.clientY - b.top) + "px");
+});
+
+// Bento tiles: soft 3D tilt + glow
+if (!reduce && matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".tile:not(.t-stack)").forEach((t) => {
+    t.addEventListener("pointermove", (e) => {
+      const b = t.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      t.style.setProperty("--tx", x * 100 + "%"); t.style.setProperty("--ty", y * 100 + "%");
+      t.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 5}deg)`;
+    });
+    t.addEventListener("pointerleave", () => { t.style.transform = ""; });
+  });
+}
+
+// AI tile: living neural network
+(() => {
+  const c = $("#neural"), ctx = c.getContext("2d");
+  let W, H, pts = [];
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  function size() {
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = Array.from({ length: Math.max(14, Math.round(W * H / 4200)) }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+    }));
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 90) {
+        ctx.strokeStyle = `rgba(169,112,255,${(1 - d / 90) * 0.45})`;
+        ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    for (const p of pts) {
+      ctx.fillStyle = "rgba(196,163,255,.9)";
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); frame();
+  addEventListener("resize", size);
+})();
+</script>
+</body>
 </html>
