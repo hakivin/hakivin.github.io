@@ -273,6 +273,72 @@
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: 13px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+
+  /* ---------- Dynamic Island ---------- */
+  .island-wrap { height: 46px; display: flex; justify-content: center; position: relative; z-index: 5; }
+  .island {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 250px; height: 40px; border-radius: 22px; background: #000; color: #fff;
+    border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+    overflow: hidden; cursor: pointer; text-align: left; font: inherit; padding: 0;
+    transition: width .55s cubic-bezier(.32,1.4,.5,1), height .55s cubic-bezier(.32,1.4,.5,1), border-radius .55s var(--ease);
+  }
+  .island:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .island.open { width: min(380px, calc(100vw - 32px)); height: 196px; border-radius: 34px; }
+  .island .compact { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 10px; transition: opacity .25s, filter .25s; }
+  .island.open .compact { opacity: 0; filter: blur(6px); pointer-events: none; }
+  .island .avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #000; background: linear-gradient(135deg, var(--mint), var(--green)); flex: none; }
+  .island .c-mid { font-size: 13px; font-weight: 500; color: #d2d2d7; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .island .live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2.2s infinite; }
+  .island .wave { display: flex; gap: 2px; align-items: center; height: 16px; width: 24px; justify-content: center; }
+  .island .wave i { width: 3px; border-radius: 2px; background: var(--green); animation: wave 1.1s ease-in-out infinite; }
+  .island .wave i:nth-child(1) { height: 6px; } .island .wave i:nth-child(2) { height: 14px; animation-delay: .15s; } .island .wave i:nth-child(3) { height: 9px; animation-delay: .3s; } .island .wave i:nth-child(4) { height: 12px; animation-delay: .45s; }
+  @keyframes wave { 50% { transform: scaleY(.35); } }
+  .island .full { position: absolute; inset: 0; padding: 20px 22px; opacity: 0; filter: blur(6px); transform: scale(.96); visibility: hidden; transition: opacity .3s .12s, filter .3s .12s, transform .45s .08s var(--ease), visibility 0s .3s; pointer-events: none; }
+  .island.open .full { opacity: 1; filter: none; transform: none; pointer-events: auto; visibility: visible; transition-delay: .12s, .12s, .08s, 0s; }
+  .island .f-top { display: flex; align-items: center; gap: 12px; }
+  .island .f-top .avatar { width: 44px; height: 44px; font-size: 20px; }
+  .island .f-top b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .island .f-top span { font-size: 13px; color: var(--muted); }
+  .island .f-top > span:not(.avatar) { display: block; }
+  .island .f-top .clock { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+  .island .f-top .clock b { font-size: 22px; font-weight: 600; }
+  .island .meter { display: block; margin-top: 18px; }
+  .island .meter-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .island .meter-top b { color: #fff; font-weight: 600; }
+  .island .bar { display: block; height: 5px; border-radius: 3px; background: #222; margin-top: 8px; overflow: hidden; }
+  .island .bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--mint), var(--green)); transition: width 1.2s .2s var(--ease); }
+  .island .f-actions { display: flex; gap: 8px; margin-top: 16px; }
+  .island .f-actions a { flex: 1; text-align: center; font-size: 13px; font-weight: 500; padding: 8px 0; border-radius: 999px; background: #1c1c1e; transition: background .2s; }
+  .island .f-actions a:hover { background: #2c2c2e; }
+
+  /* ---------- Command palette ---------- */
+  .nav .k { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; color: #d2d2d7; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.08); transition: background .25s, color .25s; }
+  .nav .k:hover { background: rgba(255,255,255,.16); color: #fff; }
+  .nav .k svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+  .nav .k kbd { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+  .cmdk-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: grid; justify-items: center; align-items: start; padding-top: 14vh; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
+  .cmdk-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+  .cmdk { width: min(620px, calc(100vw - 32px)); border-radius: 22px; overflow: hidden; background: rgba(28,28,30,.82); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 120px rgba(0,0,0,.7); backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px); transform: scale(.96) translateY(-8px); transition: transform .35s cubic-bezier(.32,1.3,.5,1); }
+  .cmdk-backdrop.open .cmdk { transform: none; }
+  .cmdk-input { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .cmdk-input svg { width: 20px; height: 20px; stroke: var(--muted); fill: none; stroke-width: 2; flex: none; }
+  .cmdk-input input { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 19px; }
+  .cmdk-input input::placeholder { color: var(--dim); }
+  .cmdk-input kbd, .cmdk-foot kbd { font-family: var(--sans); font-size: 11px; color: var(--muted); padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.08); }
+  .cmdk-list { max-height: min(380px, 50vh); overflow-y: auto; padding: 8px; scrollbar-width: thin; }
+  .cmdk-group { font-size: 11px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; padding: 12px 12px 6px; }
+  .cmdk-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; cursor: pointer; color: #d2d2d7; }
+  .cmdk-item .ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.07); font-size: 15px; flex: none; overflow: hidden; }
+  .cmdk-item .ic img { width: 100%; height: 100%; }
+  .cmdk-item .hint { margin-left: auto; font-size: 12px; color: var(--dim); }
+  .cmdk-item.on { background: rgba(255,255,255,.1); color: #fff; }
+  .cmdk-item.on .hint { color: var(--muted); }
+  .cmdk-empty { padding: 30px; text-align: center; color: var(--muted); }
+  .cmdk-foot { display: flex; gap: 16px; padding: 12px 18px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 32px; z-index: 120; transform: translate(-50%, 20px); opacity: 0; padding: 12px 20px; border-radius: 999px; background: #f5f5f7; color: #000; font-size: 14px; font-weight: 500; transition: opacity .3s, transform .4s var(--ease); pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
   /* ---------- Reveal ---------- */
   .rv { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
   .rv.in { opacity: 1; transform: none; }
@@ -288,6 +354,9 @@
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
+    .nav .k span, .nav .k kbd { display: none; }
+    .nav .k { padding: 8px 10px; }
+    .island.open { height: 224px; }
     .nav a:not(.mark):not(.keep) { display: none; }
     .bento { grid-template-columns: 1fr; }
     .t-grab, .t-ai, .t-mobile, .t-arch, .t-play, .t-stack { grid-column: span 1; }
@@ -312,7 +381,21 @@
   <a href="#experience" class="keep">Experience</a>
   <a href="#work">Work</a>
   <a href="#contact" class="keep">Contact</a>
+  <button class="k keep" id="cmdk-open" aria-label="Open command menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd id="cmdk-key">⌘K</kbd></button>
 </nav>
+
+<div class="cmdk-backdrop" id="cmdk" aria-hidden="true">
+  <div class="cmdk" role="dialog" aria-modal="true" aria-label="Command menu">
+    <div class="cmdk-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="cmdk-q" type="text" placeholder="Search or jump to…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="cmdk-list" aria-expanded="true">
+      <kbd>esc</kbd>
+    </div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <main id="top">
   <!-- Hero -->
@@ -321,7 +404,31 @@
     <div class="spot" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="eyebrow rv"><span class="dot"></span>Now at Grab · Software Engineer</span>
+      <div class="island-wrap rv">
+        <div class="island" id="island" role="button" tabindex="0" aria-expanded="false" aria-label="Haki's status. Tap to expand.">
+          <span class="compact">
+            <span class="avatar">h</span>
+            <span class="c-mid"><span class="live"></span>Now at Grab · <span id="isl-time">--:--</span></span>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="full">
+            <span class="f-top">
+              <span class="avatar">h</span>
+              <span><b>Haki</b><span>Core team · GrabMerchant</span></span>
+              <span class="clock"><b id="isl-clock">--:--</b><span>Jakarta, UTC+7</span></span>
+            </span>
+            <span class="meter">
+              <span class="meter-top"><span>Day <b id="isl-day">1</b> at Grab</span><span><b id="isl-years">5</b>+ years shipping mobile</span></span>
+              <span class="bar"><i id="isl-bar"></i></span>
+            </span>
+            <span class="f-actions">
+              <a href="#experience" data-close>Journey</a>
+              <a href="https://www.linkedin.com/in/hakivin/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/hakivin" target="_blank" rel="noopener">GitHub</a>
+            </span>
+          </span>
+        </div>
+      </div>
       <h1 class="rv d1">Haki<span class="period">.</span></h1>
       <p class="lede rv d2">
         I build <span class="rotator" id="rotator"><span class="in">mobile apps</span><span>with Flutter</span><span>with Kotlin</span><span>with AI</span></span><br>
@@ -690,6 +797,101 @@ if (!reduce && matchMedia("(hover: hover)").matches) {
   }
   size(); frame();
   addEventListener("resize", size);
+})();
+// ---------- Dynamic Island ----------
+(() => {
+  const isl = $("#island");
+  const GRAB_START = new Date("2026-10-01T00:00:00+07:00");
+  const CAREER_START = new Date("2021-03-01T00:00:00+07:00");
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
+  function tick() {
+    const now = new Date(), t = fmt.format(now);
+    $("#isl-time").textContent = t; $("#isl-clock").textContent = t;
+    const day = Math.max(1, Math.floor((now - GRAB_START) / 864e5) + 1);
+    $("#isl-day").textContent = day;
+    $("#isl-years").textContent = Math.floor((now - CAREER_START) / (365.25 * 864e5));
+    isl.dataset.pct = Math.min(100, (day / 365) * 100).toFixed(1); // progress through year one at Grab
+  }
+  tick(); setInterval(tick, 15000);
+  const set = (open) => {
+    isl.classList.toggle("open", open);
+    isl.setAttribute("aria-expanded", open);
+    $("#isl-bar").style.width = open ? isl.dataset.pct + "%" : "0";
+  };
+  isl.addEventListener("click", (e) => {
+    if (e.target.closest("a")) { if (e.target.closest("[data-close]")) set(false); return; }
+    set(!isl.classList.contains("open"));
+  });
+  if (matchMedia("(hover: hover)").matches) {
+    let t;
+    isl.addEventListener("mouseenter", () => { clearTimeout(t); set(true); });
+    isl.addEventListener("mouseleave", () => { t = setTimeout(() => set(false), 350); });
+  }
+  document.addEventListener("click", (e) => { if (!isl.contains(e.target)) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  isl.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === isl) { e.preventDefault(); set(!isl.classList.contains("open")); } });
+})();
+
+// ---------- Command palette ----------
+(() => {
+  const root = $("#cmdk"), q = $("#cmdk-q"), list = $("#cmdk-list"), toast = $("#toast");
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+  $("#cmdk-key").textContent = isMac ? "⌘K" : "Ctrl K";
+  const go = (id) => () => document.getElementById(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  const open = (url) => () => window.open(url, "_blank", "noopener");
+  function say(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 1800); }
+  const copy = (text, msg) => () => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => say(msg), () => say(text));
+  const ITEMS = [
+    { g: "Navigate", ic: "↑", label: "Top", run: () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }) },
+    { g: "Navigate", ic: "✦", label: "About", run: go("about") },
+    { g: "Navigate", ic: "⏱", label: "Experience", run: go("experience") },
+    { g: "Navigate", ic: "▣", label: "Apps I've worked on", run: go("work") },
+    { g: "Navigate", ic: "✉", label: "Contact", run: go("contact") },
+    ...PROJECTS.flatMap((p) => [
+      { g: "Apps", img: `images/apps/${p.img}-icon.jpg`, label: `${p.name} on Google Play`, hint: p.meta.split(" · ")[0], run: open(p.play) },
+      { g: "Apps", img: `images/apps/${p.img}-icon.jpg`, label: `${p.name} on the App Store`, hint: p.meta.split(" · ")[0], run: open(p.ios) },
+    ]),
+    { g: "Elsewhere", ic: "in", label: "Open LinkedIn", run: open("https://www.linkedin.com/in/hakivin/") },
+    { g: "Elsewhere", ic: "⌥", label: "Open GitHub", run: open("https://github.com/hakivin") },
+    { g: "Elsewhere", ic: "@", label: "Copy my handle", hint: "@hakivin", run: copy("@hakivin", "Copied @hakivin") },
+    { g: "Elsewhere", ic: "⧉", label: "Copy link to this site", run: copy("https://hakivin.github.io/", "Link copied") },
+  ];
+  let shown = [], sel = 0, lastFocus = null;
+  const score = (label, query) => {
+    const l = label.toLowerCase(); let i = 0, s = 0;
+    for (const ch of query) { const j = l.indexOf(ch, i); if (j < 0) return -1; s += j === i ? 2 : 1; i = j + 1; }
+    return s + (l.startsWith(query) ? 5 : 0);
+  };
+  function render() {
+    const query = q.value.trim().toLowerCase();
+    shown = query ? ITEMS.map((it) => [it, score(it.label, query)]).filter(([, s]) => s >= 0).sort((a, b) => b[1] - a[1]).map(([it]) => it) : ITEMS;
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    if (!shown.length) { list.innerHTML = `<div class="cmdk-empty">No results for “${esc(q.value)}”</div>`; return; }
+    let html = "", g = null;
+    shown.forEach((it, i) => {
+      if (!query && it.g !== g) { g = it.g; html += `<div class="cmdk-group">${g}</div>`; }
+      const ic = it.img ? `<img src="${it.img}" alt="">` : esc(it.ic);
+      html += `<div class="cmdk-item${i === sel ? " on" : ""}" role="option" aria-selected="${i === sel}" data-i="${i}"><span class="ic">${ic}</span>${esc(it.label)}${it.hint ? `<span class="hint">${esc(it.hint)}</span>` : ""}</div>`;
+    });
+    list.innerHTML = html;
+    list.querySelector(".on")?.scrollIntoView({ block: "nearest" });
+  }
+  function show() { lastFocus = document.activeElement; root.classList.add("open"); root.setAttribute("aria-hidden", "false"); q.value = ""; sel = 0; render(); setTimeout(() => q.focus(), 30); }
+  function hide() { root.classList.remove("open"); root.setAttribute("aria-hidden", "true"); lastFocus?.focus?.(); }
+  function run(i) { const it = shown[i]; if (!it) return; hide(); setTimeout(it.run, 120); }
+  $("#cmdk-open").addEventListener("click", show);
+  root.addEventListener("click", (e) => { if (e.target === root) hide(); });
+  list.addEventListener("mousemove", (e) => { const el = e.target.closest(".cmdk-item"); if (el && +el.dataset.i !== sel) { sel = +el.dataset.i; render(); } });
+  list.addEventListener("click", (e) => { const el = e.target.closest(".cmdk-item"); if (el) run(+el.dataset.i); });
+  q.addEventListener("input", () => { sel = 0; render(); });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); root.classList.contains("open") ? hide() : show(); return; }
+    if (!root.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); hide(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % shown.length; render(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + shown.length) % shown.length; render(); }
+    else if (e.key === "Enter") { e.preventDefault(); run(sel); }
+  });
 })();
 </script>
 </body>
